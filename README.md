@@ -59,10 +59,12 @@ $line_break\
 $character"""
 
 [custom.branchstatus]
-command = "git branch-status --mode zsh"
+command = "git branch-status --mode stdout"
 when = "git rev-parse --is-inside-work-tree 2>/dev/null"
 format = " on $output"
 ```
+
+Use `--mode stdout` even if your shell is zsh. starship v1.20 or later escapes `%` in the output of custom commands, so the colors of `--mode zsh` are not displayed.
 
 ## Benchmark
 
