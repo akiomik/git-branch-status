@@ -3,7 +3,7 @@ name = "git-branch-status"
 version = "0.2.2"
 authors = ["Akiomi Kamakura <akiomik@gmail.com>"]
 edition = "2024"
-rust-version = "1.85"
+rust-version = "1.88"
 description = "A command line tool for displaying git branch colored by status"
 readme = "README.md"
 repository = "https://github.com/akiomik/git-branch-status"
@@ -22,7 +22,7 @@ include = [
 [dependencies]
 owo-colors = "4"
 clap = { version = "4.6.1", features = ["derive"] }
-gix = { version = "=0.87.1", default-features = false, features = ["status", "revision", "max-performance-safe", "sha1"] }
+gix = { version = "=0.90.0", default-features = false, features = ["status", "revision", "max-performance", "sha1"] }
 thiserror = "2.0.18"
 
 [profile.release]
