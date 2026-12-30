@@ -35,14 +35,7 @@ macro_rules! impl_from_gix_error {
     };
 }
 
-impl_from_gix_error!(
-    gix::discover::Error,
-    gix::reference::find::existing::Error,
-    gix::status::Error,
-    gix::status::into_iter::Error,
-    gix::status::iter::Error,
-    gix::worktree::open_index::Error,
-);
+impl_from_gix_error!(gix::Error);
 
 #[cfg(test)]
 mod tests {
@@ -52,10 +45,8 @@ mod tests {
 
     #[test]
     fn test_impl_from_gix_error() {
-        let _ = Error::from(gix::discover::Error::Discover(
-            gix::discover::upwards::Error::NoGitRepository {
-                path: Path::new(".").to_path_buf(),
-            },
-        ));
+        let err = gix::discover(Path::new("/nonexistent/git-branch-status-test"))
+            .expect_err("a missing directory is not a repository");
+        let _ = Error::from(err);
     }
 }

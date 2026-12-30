@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The minimum supported Rust version is now 1.88, required by `gix` 0.90.
+
+### Security
+
+- Update `gix` to 0.90.0 to fix GHSA-q54r-jf2p-rfr2, where an untrusted
+  `.git/config` could disable the `.git` path protection checks.
+
 ## [0.2.2] - 2026-07-01
 
 ### Changed
